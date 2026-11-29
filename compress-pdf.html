@@ -32,55 +32,6 @@
   <meta property="og:image" content="https://zenithgrowth.tech/logo.png">
   <link rel="icon" type="image/png" href="logo.png">
 
-  <!-- Structured Data Schema for Google Search -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Zenith Growth PDF Compressor",
-    "operatingSystem": "All Web Browsers",
-    "applicationCategory": "BusinessApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Free in-browser high-DPI PDF compressor that reduces document file size without making text blurry, operating with zero server uploads."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How does the smart compression prevent text from looking blurry?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Zenith Growth uses a high-DPI super-sampling canvas engine that intelligently resamples embedded image layers while maintaining razor-sharp vector contours for text and typography."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are my confidential files uploaded to any servers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The entire compression process takes place locally inside your browser using client-side JavaScript. Your confidential financial records, resumes, and legal papers never leave your device."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I compress files under 100KB for government and job portals?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Select the Extreme Compression preset to shrink file sizes to the smallest possible footprint while ensuring critical text remains legible."
-        }
-      }
-    ]
-  }
-  </script>
-
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
@@ -157,6 +108,7 @@
       color: #94a3b8 !important;
     }
   </style>
+  <link rel="stylesheet" href="zenith-motion.css">
 </head>
 <body class="bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200">
 
@@ -840,5 +792,6 @@
       window.location.href = targetUrl;
     }
   </script>
+  <script src="zenith-motion.js" defer></script>
 </body>
 </html>

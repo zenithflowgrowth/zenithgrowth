@@ -6,7 +6,18 @@ const { spawn, exec, execSync } = require('child_process');
 const crypto = require('crypto');
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = process.env.PORT || 4000;
+
+// Security headers for HTML & API responses
+app.use((req, res, next) => {
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 
 // Permissive CORS for cross-port, Live Server, and file:// access
 app.use((req, res, next) => {

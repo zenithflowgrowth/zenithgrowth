@@ -146,6 +146,7 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="zenith-motion.css">
 </head>
 <body class="bg-[#fafbfc] dark:bg-[#070b14] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-200">
 
@@ -685,7 +686,8 @@
     function downloadDocFile() {
       const text = outputTextarea.value;
       if (!text) return;
-      const content = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Zenith OCR Document</title></head><body><pre style="font-family: Arial, sans-serif; white-space: pre-wrap;">${text}</pre></body></html>`;
+      const content = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Zenith OCR Document</title></head><body><pre style="font-family: Arial, sans-serif; white-space: pre-wrap;">${text}</pre>  <script src="zenith-motion.js" defer></script>
+</body></html>`;
       const blob = new Blob([content], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);

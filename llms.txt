@@ -1,0 +1,21 @@
+# Zenith Growth
+
+> Free online multi-tool studio for video downloading, video editing, client-side PDF processing, AI background removal, OCR, and developer utilities.
+
+## Core Tools
+
+- [Video & Audio Downloader](https://zenithgrowth.tech/): Download 1080p MP4 and MP3 audio from YouTube, TikTok, Instagram Reels, X (Twitter), Facebook, and Reddit.
+- [Video Editor Studio](https://zenithgrowth.tech/video-editor): Trim clips, apply real-time 60fps color filters, remove watermarks, and reframe for Shorts and Reels.
+- [PDF Compressor](https://zenithgrowth.tech/compress-pdf.html): High-DPI browser-native PDF compression with zero server uploads.
+- [Merge PDF](https://zenithgrowth.tech/merge-pdf.html): Combine multiple PDF documents locally in your browser.
+- [Split PDF](https://zenithgrowth.tech/split-pdf.html): Extract and split PDF page ranges client-side.
+- [AI Background Remover](https://zenithgrowth.tech/bg-remover.html): Client-side transparent PNG background removal with no watermarks.
+- [OCR Text Extractor](https://zenithgrowth.tech/ocr.html): Extract text from scanned PDFs and images in the browser.
+- [Invoice Generator](https://zenithgrowth.tech/invoice.html): Create downloadable PDF invoices and receipts.
+
+## Company & Policies
+
+- [About Zenith Growth](https://zenithgrowth.tech/about.html): Studio overview and product philosophy.
+- [Contact](https://zenithgrowth.tech/contact.html): Support and community channels.
+- [Privacy Policy](https://zenithgrowth.tech/privacy.html): Data handling and privacy commitments.
+- [Sitemap](https://zenithgrowth.tech/sitemap.xml): Complete XML index of all studio pages.

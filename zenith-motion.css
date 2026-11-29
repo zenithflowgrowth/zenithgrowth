@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Zenith Growth — Motion Pack (Lightweight, GPU-Accelerated, Zero-Bloat)
+   Inspired by motionmaxxing measured easing & tactile UI design
+   ========================================================================== */
+
+:root {
+  --z-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --z-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Living Ambient Background Orbs */
+@keyframes zenithGlowFloatA {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(35px, 25px, 0) scale(1.06); }
+  100% { transform: translate3d(-25px, 40px, 0) scale(0.97); }
+}
+
+@keyframes zenithGlowFloatB {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-40px, -25px, 0) scale(1.08); }
+  100% { transform: translate3d(25px, -35px, 0) scale(0.95); }
+}
+
+.ambient-glow {
+  will-change: transform;
+}
+
+.glow-1 {
+  animation: zenithGlowFloatA 18s ease-in-out infinite alternate;
+}
+
+.glow-2 {
+  animation: zenithGlowFloatB 22s ease-in-out infinite alternate;
+}
+
+.glow-3 {
+  animation: zenithGlowFloatA 26s ease-in-out infinite alternate-reverse;
+}
+
+/* 2. Staggered Hero Entrance (Snap-Settle Choreography) */
+@keyframes zenithRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-badge,
+.hero-section .badge {
+  animation: zenithRiseIn 0.55s var(--z-ease-out) 0.04s both;
+}
+
+.hero-title,
+.hero-section h1 {
+  animation: zenithRiseIn 0.65s var(--z-ease-out) 0.12s both;
+}
+
+.hero-subtitle,
+.hero-section > p {
+  animation: zenithRiseIn 0.65s var(--z-ease-out) 0.2s both;
+}
+
+.search-card,
+.dropzone,
+.upload-zone,
+.tool-workspace {
+  animation: zenithRiseIn 0.7s var(--z-ease-out) 0.28s both;
+}
+
+/* 3. Tactile Card Hover & Spotlight Border Glow */
+.platform-card,
+.tool-card,
+.feature-card,
+.bento-card,
+.faq-item {
+  position: relative;
+  transition:
+    transform 0.32s var(--z-ease-snap),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    background-color 0.32s ease;
+  will-change: transform;
+}
+
+.platform-card:hover,
+.tool-card:hover,
+.feature-card:hover,
+.bento-card:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow:
+    0 18px 40px -12px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(99, 102, 241, 0.14);
+}
+
+/* Subtle mouse-tracked radial highlight on cards */
+.platform-card::after,
+.tool-card::after,
+.feature-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(99, 102, 241, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.platform-card:hover::after,
+.tool-card:hover::after,
+.feature-card:hover::after {
+  opacity: 1;
+}
+
+/* 4. Primary Button Shimmer & Tactile Click */
+.btn-primary-gradient,
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.18s var(--z-ease-snap),
+    box-shadow 0.28s ease,
+    filter 0.25s ease;
+}
+
+.btn-primary-gradient:hover,
+.btn-primary:hover {
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary-gradient:active,
+.btn-primary:active,
+button:active {
+  transform: scale(0.97);
+}
+
+@keyframes zenithShimmer {
+  0%   { transform: translateX(-140%) skewX(-20deg); }
+  35%  { transform: translateX(220%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.btn-primary-gradient::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  animation: zenithShimmer 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 5. Scroll-Triggered Reveal */
+.z-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 0.55s var(--z-ease-out),
+    transform 0.55s var(--z-ease-out);
+  transition-delay: var(--z-delay, 0ms);
+}
+
+.z-reveal.z-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 6. Interactive Drag-Over Pulse for File Dropzones */
+@keyframes zenithDropPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35); }
+  50%      { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+}
+
+.dropzone.dragover,
+.upload-zone.dragover,
+.drop-zone.dragover {
+  animation: zenithDropPulse 1.3s ease-in-out infinite;
+  transform: scale(1.01);
+}
+
+/* 7. Launch Film Showcase Card */
+.zenith-film-showcase {
+  max-width: 960px;
+  margin: 48px auto 24px;
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--bg-card, rgba(18, 24, 38, 0.78));
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(99, 102, 241, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.zenith-film-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.zenith-film-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.zenith-film-video {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  aspect-ratio: 16 / 9;
+  background: #07090e;
+}
+
+/* 8. Mobile Responsiveness & Overflow Prevention */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .navbar,
+  .nav-container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .navbar {
+    height: auto !important;
+    min-height: 60px;
+  }
+
+  .nav-container {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+  }
+
+  .nav-actions .btn-icon,
+  .nav-actions .engine-badge,
+  .nav-actions a {
+    font-size: 0.75rem !important;
+    padding: 6px 10px !important;
+    white-space: nowrap;
+  }
+
+  .brand-subtitle,
+  .logo-subtitle {
+    display: none !important;
+  }
+
+  .hero-title {
+    font-size: clamp(1.7rem, 7.2vw, 2.5rem) !important;
+    line-height: 1.2 !important;
+  }
+
+  .zenith-film-showcase {
+    margin: 24px auto 16px !important;
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .zenith-film-header {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .search-card {
+    padding: 14px !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .input-wrapper {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 4px 6px !important;
+    gap: 6px !important;
+  }
+
+  .input-wrapper input {
+    min-width: 0 !important;
+    font-size: 0.85rem !important;
+  }
+
+  .platform-detect-pill {
+    padding: 6px 8px !important;
+    font-size: 0.72rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .btn-inline-action {
+    padding: 6px 8px !important;
+    font-size: 0.72rem !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* 9. Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .hero-badge,
+  .hero-title,
+  .hero-subtitle,
+  .search-card,
+  .dropzone,
+  .upload-zone,
+  .tool-workspace,
+  .btn-primary-gradient::before {
+    animation: none !important;
+  }
+  .z-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

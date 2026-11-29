@@ -32,55 +32,6 @@
   <meta property="og:image" content="https://zenithgrowth.tech/logo.png">
   <link rel="icon" type="image/png" href="logo.png">
 
-  <!-- Structured Data Schema for Google Search -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Zenith Growth AI Background Remover",
-    "operatingSystem": "All Web Browsers",
-    "applicationCategory": "DesignApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Free in-browser AI background remover with zero server uploads, no watermark, and transparent PNG export."
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How does the in-browser background remover protect my privacy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The entire background removal runs client-side inside your browser via local machine learning models. Your photos are never uploaded or saved to any external cloud server."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is this tool really free with no watermark?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, Zenith Growth is 100% free with unlimited daily usage, no watermark, and no registration required. You receive clean transparent PNGs directly."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What image formats are supported?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can upload PNG, JPG, JPEG, and WebP images and export transparent PNGs or white background JPGs."
-        }
-      }
-    ]
-  }
-  </script>
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
@@ -172,6 +123,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="zenith-motion.css">
 </head>
 <body class="bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200">
 
@@ -2143,5 +2095,6 @@
       }
     }
 </script>
+  <script src="zenith-motion.js" defer></script>
 </body>
 </html>
